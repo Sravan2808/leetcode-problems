@@ -1,26 +1,17 @@
 class Solution {
     public int[][] merge(int[][] intervals) {
-        // 1.sort the intervals on the basis of start values in the intervals-O(nlogn)
-        Arrays.sort(intervals,(a,b)->Integer.compare(a[0],b[0]));
+        List<int[]> ans = new ArrayList<>();
 
+        Arrays.sort(intervals,(a,b)->a[0]-b[0]);
 
-        LinkedList<int[]> merged= new LinkedList<>();
-        for(int[] interval:intervals){
-            // No overlapping
-            // LastEnd<currstart
-            //[0]-start
-            // [1]-end
-            if(merged.isEmpty() || merged.getLast()[1]<interval[0]){
-                merged.add(interval);
-            }
-            // overlapping condition
+        for(int i=0;i<intervals.length;i++){
+            if(ans.isEmpty() || ans.get(ans.size()-1)[1]<intervals[i][0])
+                ans.add(intervals[i]);
             else{
-                merged.getLast()[1]=Math.max(merged.getLast()[1],interval[1]);
+                ans.get(ans.size()-1)[1] = Math.max(intervals[i][1],ans.get(ans.size()-1)[1]);
             }
-
         }
-        // conversion of the linked list to an array
-        return merged.toArray(new int[merged.size()][]);
-        
+
+        return ans.toArray(new int[ans.size()][]);
     }
 }
