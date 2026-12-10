@@ -7,9 +7,12 @@ class Solution {
             int x = operations[i][0];
             int y = operations[i][1];
 
+            // Old Index
             int index = map.get(x);
             nums[index] = y;
+            // Remove Old Index
             map.remove(x);
+            // Add New Index
             map.put(y,index);
         }
         return nums;
